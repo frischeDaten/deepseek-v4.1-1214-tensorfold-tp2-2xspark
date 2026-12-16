@@ -26,7 +26,10 @@ for h in RANK0 RANK1; do rsync -a engine-bin/ $h:/var/tmp/tf2/engine-bin/; done
 `patches/0001-dsv41-TF_RDMA_GID_INDEX.diff` makes the RDMA ring's GID index configurable (`TF_RDMA_GID_INDEX`,
 default 5 as upstream). The v0.7.5 line hard-codes index 5. On our Sparks the IPv4 RoCE v2 GID of the fabric address
 is index 3, so the unpatched engine cannot open the ring. The older `deepseek-v41-zig` branch read the variable; the
-patch restores it on the TP2 branch. If your GID is 5, the patch changes nothing.
+patch restores it on the TP2 branch. If your GID is 5, the patch changes nothing. The fix was first made upstream in
+[TensorFold#12](https://github.com/bertholomus/TensorFold/pull/12), following
+[recipe issue #11](https://github.com/bertholomus/deepseek-v4.1-tensorfold-tp2-2xgb10/issues/11). We port only the
+variable and keep #12's MTU change out, so the ring's wire format stays the same as upstream v0.7.5.
 
 What a good build looks like: the script ends with `BUILD_INFO.txt`, and `zig build test` exits 0. It prints a few
 `failed command` lines along the way, as our original build did too. A fresh build from this script (2026-12-16, on
