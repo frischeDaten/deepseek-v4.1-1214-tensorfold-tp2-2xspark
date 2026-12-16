@@ -26,7 +26,7 @@ The two lanes differ in the model, the quant size and the serving shape:
 | Rank file | ~93 GB per node | ~106 GB per node |
 | Shape | 32 streams, 7.3M window, dedicated nodes | 8 streams, 1M window, a TTS model on rank 1's node |
 | Engine | e100ee8b1 | e100ee8b1 + GID patch |
-| GPU clock | stock (boost ~2,450 MHz) | **capped at 2,000 MHz** on both nodes (`nvidia-smi -lgc 0,2000`), see below |
+| GPU clock | not stated (presumably stock, boost ~2,450 MHz) | **capped at 2,000 MHz** on both nodes (`nvidia-smi -lgc 0,2000`), see below |
 
 | Row (tok/s) | bertholomus v0.7.5, 1017 2.5 bpw | **ours, 1214 2.9 bpw** | Δ |
 |---|---|---|---|
