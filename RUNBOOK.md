@@ -28,6 +28,11 @@ default 5 as upstream). The v0.7.5 line hard-codes index 5. On our Sparks the IP
 is index 3, so the unpatched engine cannot open the ring. The older `deepseek-v41-zig` branch read the variable; the
 patch restores it on the TP2 branch. If your GID is 5, the patch changes nothing.
 
+What a good build looks like: the script ends with `BUILD_INFO.txt`, and `zig build test` exits 0. It prints a few
+`failed command` lines along the way, as our original build did too. A fresh build from this script (2026-12-16, on
+an arm64 host without a GPU, ~45 min with 8 cores) gave the same file sizes as the binaries we serve, with 13–38
+bytes differing in `tensorfold-native` and `tf-dsv41-lanes` (embedded IDs), and a bit-identical `tf-dsv41-rank-cache`.
+
 We do not pass `rdma_gather.fatbin`; without `TF_DS_RDMA_KERNELS` the engine uses its embedded copy.
 
 ## 2. Kernel kit (both nodes)

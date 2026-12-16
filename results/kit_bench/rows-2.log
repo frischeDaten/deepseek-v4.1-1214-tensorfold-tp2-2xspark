@@ -1,0 +1,4 @@
+{"prompt": "code", "decode_tps_median": 96.52175501864836, "decode_tps_all": [96.522, 96.61, 95.164], "tokens_all": [384, 384, 384], "identical_texts": true}
+{"prompt": "prose", "decode_tps_median": 62.064282145127144, "decode_tps_all": [62.064, 62.062, 62.146], "tokens_all": [384, 384, 384], "identical_texts": true}
+{"prompt": "structured", "decode_tps_median": 144.07505792266775, "decode_tps_all": [143.738, 145.539, 144.075], "tokens_all": [384, 384, 384], "identical_texts": true}
+

@@ -41,6 +41,15 @@ The same harness ran on 1017 with the old engine, 1017 with v0.7.5, and 1214 wit
   - Equal on the 69-scenario tool eval (97.1).
   - Two deterministic regressions: IFEval-lite 20/22, and one hedged hallucination on a fake-entity trap.
 
+**Compared with the published two-node numbers**, using the recipe's own benchmark client and rows:
+
+- Our lane's 1214 is 4–21 % slower than bertholomus' v0.7.5 on 1017 at 2.5 bpw:
+  - single-stream decode 84–144 tok/s (theirs 107–160);
+  - 8 streams sustained 165 tok/s (theirs 173);
+  - prefill ~2,150 tok/s (theirs ~2,550);
+  - decode after a 128K prompt 96 tok/s (theirs 100).
+- That is about what our 14 % larger quant costs. Details: [`results/RESULTS.md`](results/RESULTS.md).
+
 ## Layout
 
 | Path | What |
@@ -51,6 +60,7 @@ The same harness ran on 1017 with the old engine, 1017 with v0.7.5, and 1214 wit
 | `scripts/fetch_bias_vl.py` | the kit's image-routing bias by range requests (67 KB instead of 43 shards) |
 | `scripts/hfget.sh` | resumable Hugging Face download with size checks (curl only) |
 | `scripts/serve-tp2.sh`, `config.env.example` | two-node launcher (from the recipe's `serve.sh`), site settings in one file |
+| `scripts/kit_bench_rows.sh` | the recipe's benchmark rows (its own `kit_bench.py`) for a like-for-like comparison |
 | `scripts/smoke.sh` | post-start checks: chat, thinking, json_schema, json_object, tool_choice, image |
 | `patches/0001-dsv41-TF_RDMA_GID_INDEX.diff` | configurable RoCE GID index for the TP2 engine |
 | `results/` | measurements and the sha256 of every input we serve |

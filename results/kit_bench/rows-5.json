@@ -1,0 +1,92 @@
+{
+ "cmd": "prefill",
+ "base": "http://RANK0:8000",
+ "model": "deepseek-v4.1-flash",
+ "unix": 1797430665.4313557,
+ "result": [
+  {
+   "length": 8192,
+   "rep": 0,
+   "prompt_tokens": 8192,
+   "ttft_s": 4.059953027870506,
+   "prefill_tps": 2017.7573345711346
+  },
+  {
+   "length": 8192,
+   "rep": 1,
+   "prompt_tokens": 8192,
+   "ttft_s": 4.060867860913277,
+   "prefill_tps": 2017.3027738355527
+  },
+  {
+   "length": 8192,
+   "rep": 2,
+   "prompt_tokens": 8192,
+   "ttft_s": 4.404130727052689,
+   "prefill_tps": 1860.071943296336
+  },
+  {
+   "length": 32768,
+   "rep": 0,
+   "prompt_tokens": 32768,
+   "ttft_s": 15.578089762013406,
+   "prefill_tps": 2103.467145240333
+  },
+  {
+   "length": 32768,
+   "rep": 1,
+   "prompt_tokens": 32768,
+   "ttft_s": 15.281944659072906,
+   "prefill_tps": 2144.2297254064197
+  },
+  {
+   "length": 32768,
+   "rep": 2,
+   "prompt_tokens": 32768,
+   "ttft_s": 15.419718738179654,
+   "prefill_tps": 2125.0711868605954
+  },
+  {
+   "length": 65536,
+   "rep": 0,
+   "prompt_tokens": 65536,
+   "ttft_s": 30.281670179683715,
+   "prefill_tps": 2164.213519635016
+  },
+  {
+   "length": 65536,
+   "rep": 1,
+   "prompt_tokens": 65536,
+   "ttft_s": 30.072114368900657,
+   "prefill_tps": 2179.2947178923555
+  },
+  {
+   "length": 65536,
+   "rep": 2,
+   "prompt_tokens": 65536,
+   "ttft_s": 30.112862464040518,
+   "prefill_tps": 2176.34574189884
+  },
+  {
+   "length": 131072,
+   "rep": 0,
+   "prompt_tokens": 131072,
+   "ttft_s": 60.442323138937354,
+   "prefill_tps": 2168.5466936588105
+  },
+  {
+   "length": 131072,
+   "rep": 1,
+   "prompt_tokens": 131072,
+   "ttft_s": 61.01311205839738,
+   "prefill_tps": 2148.259539269973
+  },
+  {
+   "length": 131072,
+   "rep": 2,
+   "prompt_tokens": 131072,
+   "ttft_s": 60.64598563592881,
+   "prefill_tps": 2161.264239101563
+  }
+ ]
+}

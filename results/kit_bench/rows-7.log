@@ -1,0 +1,2 @@
+{"streams": 8, "seconds": 90.0, "max_tokens": 256, "set": "b", "requests": 62, "aggregate_tps": 165.01, "per_stream_tps_p50": 25.653, "per_stream_tps_p95": 44.136, "per_stream_tps_p05": 11.701, "ttft_s_p50": 0.255, "ttft_s_p95": 0.784}
+

@@ -1,0 +1,83 @@
+{
+ "cmd": "decode",
+ "base": "http://RANK0:8000",
+ "model": "deepseek-v4.1-flash",
+ "unix": 1797429964.8997588,
+ "result": [
+  {
+   "set": "a",
+   "prompt": "code",
+   "max_tokens": 512,
+   "reps": 3,
+   "decode_tps_median": 83.96761671133024,
+   "decode_tps_all": [
+    83.976,
+    83.921,
+    83.968
+   ],
+   "tokens_all": [
+    512,
+    512,
+    512
+   ],
+   "chunks_all": [
+    157,
+    157,
+    157
+   ],
+   "ttft_s_median": 0.16270254366099834,
+   "identical_texts": true,
+   "sample": "```python\n\"\"\"\nThread-safe LRU cache with per-entry TTL expiry.\n\nThis module provides a `TTLLRUCache` class that combines:\n  * Least-Recently-Used (LRU) eviction when capacity is exceeded.\n  * Per-entry Time-To-Live (TTL) expiry, checked lazily on access.\n  * Thread safety via a re-entrant lock.\n\nThe cache is intentionally simple and dependency-free (standard library only).\n\"\"\"\n\nfrom __future__ imp"
+  },
+  {
+   "set": "a",
+   "prompt": "prose",
+   "max_tokens": 512,
+   "reps": 3,
+   "decode_tps_median": 54.094215593525696,
+   "decode_tps_all": [
+    54.094,
+    54.107,
+    54.069
+   ],
+   "tokens_all": [
+    512,
+    512,
+    512
+   ],
+   "chunks_all": [
+    299,
+    299,
+    299
+   ],
+   "ttft_s_median": 0.1650502630509436,
+   "identical_texts": true,
+   "sample": "# The Lamp in the Dark: A History of Lighthouses, Their Light, and the Lives That Kept It\n\n## I. Fire on the Headland\n\nLong before anyone thought to call it a profession, there was a fire on a hill above a harbor, and someone whose job it was to keep it burning. The impulse is as old as seafaring itself: a sailor coming home in the dark needs one fixed point in a world of moving water, one star th"
+  },
+  {
+   "set": "a",
+   "prompt": "structured",
+   "max_tokens": 512,
+   "reps": 3,
+   "decode_tps_median": 104.87467365114523,
+   "decode_tps_all": [
+    104.695,
+    104.903,
+    104.875
+   ],
+   "tokens_all": [
+    512,
+    512,
+    512
+   ],
+   "chunks_all": [
+    113,
+    113,
+    113
+   ],
+   "ttft_s_median": 0.25529156159609556,
+   "identical_texts": true,
+   "sample": "[\n  {\n    \"id\": 1,\n    \"name\": \"Avery Chen\",\n    \"department\": \"Engineering\",\n    \"title\": \"VP of Engineering\",\n    \"salary\": 215000,\n    \"start_date\": \"2018-03-12\",\n    \"manager_id\": null,\n    \"skills\": [\"system architecture\", \"team leadership\", \"distributed systems\"]\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Priya Raman\",\n    \"department\": \"Engineering\",\n    \"title\": \"Staff Software Engineer\",\n    \"sal"
+  }
+ ]
+}

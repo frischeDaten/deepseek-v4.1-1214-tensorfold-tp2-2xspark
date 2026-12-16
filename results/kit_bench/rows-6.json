@@ -1,0 +1,35 @@
+{
+ "cmd": "depth",
+ "base": "http://RANK0:8000",
+ "model": "deepseek-v4.1-flash",
+ "unix": 1797430857.0190184,
+ "result": [
+  {
+   "length": 131072,
+   "prompt_tokens": 131072,
+   "ttft_s": 60.481374776922166,
+   "tokens": 256,
+   "decode_tps": 95.8905392734563,
+   "seed": 1023,
+   "text": " family company government father house side father house head river school president member office garden money week father company system day father house river business reason government office father house head river school president member office garden money week father company system day father house river business reason government office father house head river school president member office garden money week father company system day father house river business reason government office father house head river school president member office garden money week father company system day father house river business reason government office father house head river school president member office garden money week father company system day father house river business reason government office father house head river school president member office garden money week father company system day father house river business reason government office father house head river school president member office garden money week father company system day father house river business reason government office father house head river school president member office garden money week father company system day father house river business reason government office father house head river school president member office garden money week father company system day father house river business reason government office father house head river school president member office garden money week father company system day father house river business reason government office father house head river school president member office garden money week father company system day father house river business reason government office father house head river school president member office"
+  },
+  {
+   "length": 131072,
+   "prompt_tokens": 131072,
+   "ttft_s": 60.74165641516447,
+   "tokens": 256,
+   "decode_tps": 81.49486810401565,
+   "seed": 1024,
+   "text": " father government family school father research head house team father fact father people garden father force president family father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president father president"
+  },
+  {
+   "length": 131072,
+   "prompt_tokens": 131072,
+   "ttft_s": 60.670184143818915,
+   "tokens": 256,
+   "decode_tps": 106.35985280062249,
+   "seed": 1025,
+   "text": " father government family company president river father team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father government guy family president team family president force party word father"
+  }
+ ]
+}

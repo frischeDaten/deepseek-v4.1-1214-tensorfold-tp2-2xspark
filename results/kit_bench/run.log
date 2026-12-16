@@ -1,0 +1,15 @@
+2026-12-16T15:05:00+01:00 row 1: decode --set a --tokens 512 --reps 3
+2026-12-16T15:06:04+01:00 row 1 rc=0
+2026-12-16T15:06:04+01:00 row 2: decode --set b --tokens 384 --reps 3
+2026-12-16T15:06:46+01:00 row 2 rc=0
+2026-12-16T15:06:46+01:00 row 3: concurrent --streams 2,4 --tokens 256 --set b --reps 9
+2026-12-16T15:08:55+01:00 row 3 rc=0
+2026-12-16T15:08:55+01:00 row 4: sustained --streams 4 --tokens 256 --set b --seconds 90
+2026-12-16T15:10:31+01:00 row 4 rc=0
+2026-12-16T15:10:31+01:00 row 7: sustained --streams 8 --tokens 256 --set b --seconds 90
+2026-12-16T15:12:11+01:00 row 7 rc=0
+2026-12-16T15:12:11+01:00 row 5: prefill --lengths 8192,32768,65536,131072 --reps 3 --fixed-words
+2026-12-16T15:17:45+01:00 row 5 rc=0
+2026-12-16T15:17:45+01:00 row 6: depth --lengths 131072,131072,131072 --tokens 256 --seed 1023
+2026-12-16T15:20:57+01:00 row 6 rc=0
+2026-12-16T15:20:57+01:00 done
