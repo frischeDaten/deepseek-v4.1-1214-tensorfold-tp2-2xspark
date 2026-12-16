@@ -46,9 +46,19 @@ kit, the quantizations and the tooling we started from. Please credit them, not 
   That repo now leads with four Sparks and keeps its two-Spark lane, on 1017, in `archive/`. This runbook is the
   1214-on-two-Sparks piece in between.
 
+## The GID fix
+
+Our `patches/0001` is not a new idea. Capicua25x and den13501 diagnosed the hard-coded RDMA GID index in
+[recipe issue #11](https://github.com/bertholomus/deepseek-v4.1-tensorfold-tp2-2xgb10/issues/11): den13501 with the
+standalone ring benchmark at `--gid 3`, and Capicua25x with a second reproduction and an environment override.
+sayyidfareed fixed it in [bertholomus/TensorFold#12](https://github.com/bertholomus/TensorFold/pull/12), which reads
+`TF_RDMA_GID_INDEX` and negotiates the MTU, on the older `deepseek-v41-zig` branch. The v0.7.5 two-node branch
+hard-codes 5 again, as its `RUNNING.md` says. Our patch brings back only the variable, under the same name, and leaves
+the ring's wire format unchanged.
+
 ## Ours
 
-The GID patch (`patches/0001`), `overlay_nixlab6.py`, `fetch_bias_vl.py`, `hfget.sh`, `smoke.sh`, the build wrapper,
+Porting the GID variable to the v0.7.5 branch (`patches/0001`), `overlay_nixlab6.py`, `fetch_bias_vl.py`, `hfget.sh`, `smoke.sh`, the build wrapper,
 the launcher's site settings, the runbook text and the measurements in `results/`. Written with the help of Claude
 (Anthropic's AI assistant).
 
