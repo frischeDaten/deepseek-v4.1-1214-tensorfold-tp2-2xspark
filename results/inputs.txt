@@ -1,0 +1,20 @@
+Inputs of our served lane (2026-12-16)
+
+engine        bertholomus/TensorFold deepseek-v41-zig-tp2 @ e100ee8b1d806a9f516d7a01cbcbf06ae98d77e1 + patches/0001
+kit           bertholomus/deepseek-v4.1-tensorfold-tp2-2xgb10 v0.7.5 kit/, verify_kit: 383 of 383 files match MANIFEST
+weights       LibertAIDAI/DeepSeek-V4.1-Flash-1214-EXL3-2.9bpw @ e7d4ad7cff8b2c89ce8db3323b2a0779f2e23cbe
+overlay       nixlab/DeepSeek-V4.1-Flash-1214-EXL3-2.9bpw @ 31507125e81c6f4709b224d39955f99691da8576 (six modules)
+engram        deepseek-ai/DeepSeek-V4.1-Flash-1214 @ 8108c1f477ea07125394e8be834696f6f9b13cfe, shards 47 and 48
+              model-00047-of-00048.safetensors  101535150936 bytes
+              model-00048-of-00048.safetensors  101537926640 bytes
+
+sha256
+4d781f6c803f31a4cebf766a5a97ca3965852a6c748dcaeac7d55e6febb2b187  serving-1214.safetensors   (overlay_nixlab6.py)
+fe7e2b6910da9659136a9e6cfd9c4eea76dd69f79fa65fe004c9a7c2980e3cbb  serving-1017.safetensors   (recipe tools/serving_1017.py)
+b581d19d13f5c678d72ae197781c016c8331174cf69118017f20dadbb7e2e6a4  chat_template.jinja        (recipe chat/chat_template.jinja)
+de40bcdd71f24430ba82752ef385093be962adbf845a1c97db39161597d5dc28  dsv41_token_map.json       (node_inputs.sh)
+4745da4b5f24c67170ee24e2c95652e45ba13c0ca0abc2be3cc7a2a3545792d0  kit/vision/gate_bias_vl.safetensors (fetch_bias_vl.py; same for 1017)
+
+rank files (name = rank + hash of the index)
+rank0of2-c5b3043cf904851ae2b6.bin  106149954077 bytes
+rank1of2-d4776ea309337a5a348d.bin

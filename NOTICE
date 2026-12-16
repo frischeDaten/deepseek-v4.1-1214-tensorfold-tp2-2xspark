@@ -1,0 +1,15 @@
+DeepSeek-V4.1-Flash-1214 on two DGX Sparks: TensorFold TP2 runbook
+Copyright 2026 frischeDaten
+
+Licensed under the Apache License, Version 2.0 (LICENSE).
+
+This repository holds no model weights and no engine source. It contains:
+
+- patches/0001-dsv41-TF_RDMA_GID_INDEX.diff: a change to the TensorFold fork by BertholomusAI
+  (https://github.com/bertholomus/TensorFold, branch deepseek-v41-zig-tp2, Apache-2.0; TensorFold by ashhart and the
+  TensorFold contributors, https://github.com/ashhart/TensorFold). The context lines are from that source.
+- scripts/serve-tp2.sh and scripts/config.env.example: adapted from scripts/serve.sh and config.env.example of
+  bertholomus/deepseek-v4.1-tensorfold-tp2-2xgb10 v0.7.5 (Apache-2.0, Copyright 2026 BertholomusAI), including its
+  engine settings and its TF_DS_ROUND_MS table. Modified: site settings in one file, the GID index, the window.
+
+Everything the scripts download or build keeps its own license; CREDITS.md lists them.
