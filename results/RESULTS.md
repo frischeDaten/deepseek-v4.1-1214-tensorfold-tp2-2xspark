@@ -26,6 +26,7 @@ The two lanes differ in the model, the quant size and the serving shape:
 | Rank file | ~93 GB per node | ~106 GB per node |
 | Shape | 32 streams, 7.3M window, dedicated nodes | 8 streams, 1M window, a TTS model on rank 1's node |
 | Engine | e100ee8b1 | e100ee8b1 + GID patch |
+| GPU clock | stock (boost ~2,450 MHz) | **capped at 2,000 MHz** on both nodes (`nvidia-smi -lgc 0,2000`), see below |
 
 | Row (tok/s) | bertholomus v0.7.5, 1017 2.5 bpw | **ours, 1214 2.9 bpw** | Δ |
 |---|---|---|---|
@@ -43,7 +44,15 @@ Every decode row produced identical texts across its three repeats.
 
 **Reading it:**
 
-- Our lane carries about 14 % more weight bytes per token (2.9 vs 2.5 bpw), and that is roughly the size of the decode and prefill gap.
+- Our lane carries about 14 % more weight bytes per token (2.9 vs 2.5 bpw), and that is roughly the size of the decode
+  gap. Decode on GB10 is bound by memory bandwidth.
+- **Our Sparks are down-clocked.** The GPU clock is locked to 2,000 MHz for power headroom, against a stock boost of
+  ~2,450 MHz. The bench client recorded a 1,989 MHz maximum during the runs.
+  - We measured the cap on another model on the same hardware (single-request prefill, 4-stream decode): prefill −6 %,
+    decode unchanged (memory-bound), peak GPU power −47 % (69.6 → 36.9 W), and about −8 °C.
+  - So roughly 6 points of the 15–17 % prefill gap are the clock, and the rest is the larger quant. Decode rows are
+    essentially unaffected.
+  - We run it this way for reliability: both units have cut out under sustained high power draw before.
 - Decode speed also depends on how well the DSpark drafter guesses, which differs between models and texts. The
   per-prompt differences mix both effects.
 - If raw speed matters more to you than the 2.9 bpw pack's precision, a 2.5 bpw 1214 quant should close most of the gap.
@@ -67,6 +76,7 @@ Two DGX Sparks, both rails, the inputs in `inputs.txt`. Three columns on the sam
 
 - **1017 old engine:** our October production, the `deepseek-v41-zig` branch @ 6366d2c, kit v0.6.1, LibertAI 1017
   EXL3 2.9 bpw, 4 streams, 1M window.
+- All three columns ran with the 2,000 MHz GPU clock cap described above.
 - **1017 new engine** and **1214 new engine:** this runbook's engine and kit, 8 streams, a 2M window during the tests
   (production runs 1M), with another GPU service (TTS) running on rank 1's node.
 

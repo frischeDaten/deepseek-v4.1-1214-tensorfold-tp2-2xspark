@@ -48,7 +48,9 @@ The same harness ran on 1017 with the old engine, 1017 with v0.7.5, and 1214 wit
   - 8 streams sustained 165 tok/s (theirs 173);
   - prefill ~2,150 tok/s (theirs ~2,550);
   - decode after a 128K prompt 96 tok/s (theirs 100).
-- That is about what our 14 % larger quant costs. Details: [`results/RESULTS.md`](results/RESULTS.md).
+- That is about what our 14 % larger quant costs, plus our down-clocking. Both Sparks run with the GPU clock capped at
+  2,000 MHz (stock boost ~2,450) for lower power draw: ~6 % less prefill speed, unchanged decode, about half the peak
+  GPU power. Details: [`results/RESULTS.md`](results/RESULTS.md).
 
 ## Layout
 

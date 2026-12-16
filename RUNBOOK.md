@@ -140,6 +140,16 @@ positions. With the 2.9 bpw pack (~106 GB per rank) we serve `WINDOW=1048576`, 8
 rank-1 node. 2M plus that model left rank 1 with 495 MiB during three concurrent long sessions, so we stayed at 1M.
 On dedicated nodes you can go higher; measure `MemAvailable` on both nodes under your heaviest load first.
 
+**Optional: GPU clock cap.** GB10 has no power limit (`nvidia-smi -pl` reads N/A) and no voltage offset. A clock
+lock lowers the voltage with the clock, so it works as an undervolt:
+
+```sh
+sudo nvidia-smi -lgc 0,2000     # we run 2000 MHz on both nodes, from a oneshot systemd unit at boot; undo: nvidia-smi -rgc
+```
+
+`nvidia-smi -q` does not show the lock. Check `clocks.sm` under load instead. On our hardware it cost ~6 % prefill,
+no decode, and halved peak GPU power. All our numbers in `results/` were measured with it.
+
 ## 8. Client notes
 
 - **Thinking:** `chat_template_kwargs: {"thinking": true|false}` (the launcher defaults to off with `--no-thinking`).
